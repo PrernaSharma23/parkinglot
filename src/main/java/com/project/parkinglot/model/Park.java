@@ -26,5 +26,6 @@ public class Park extends BaseDomainModel {
     private ParkingArea parkingArea;
     private Vehicle vehicle;
     private ParkStatus parkStatus;
+    private String someOtherField;
 
 }

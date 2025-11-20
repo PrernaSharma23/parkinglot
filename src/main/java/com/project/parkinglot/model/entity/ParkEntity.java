@@ -30,6 +30,9 @@ public class ParkEntity extends BaseEntity {
     @Column(name = "CHECK_IN")
     private LocalDateTime checkIn;
 
+    @Column(name = "DISCOUNTED_CHECK_IN")
+    private boolean discountedCheckIn;
+
     @Column(name = "CHECK_OUT")
     private LocalDateTime checkOut;
 
