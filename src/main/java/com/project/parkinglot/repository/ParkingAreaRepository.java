@@ -64,4 +64,11 @@ public interface ParkingAreaRepository extends JpaRepository<ParkingAreaEntity, 
             final @Param("parkingAreaId") String parkingAreaId
     );
 
+    
+    @Query(
+            "SELECT COUNT(p) FROM ParkEntity p 
+             WHERE p.parkingAreaEntity.id = :parkingAreaId 
+             AND p.exitTime IS NULL")
+        int countActiveParkings(
+                @Param("parkingAreaId") String parkingAreaId);
 }

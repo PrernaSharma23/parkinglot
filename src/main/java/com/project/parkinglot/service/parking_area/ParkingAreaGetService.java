@@ -35,4 +35,10 @@ public interface ParkingAreaGetService {
      */
     ParkingAreaIncomeResponse getDailyIncome(final LocalDate date, final String parkingAreaId);
 
+    /**
+    * Retrieves available parking slots for a parking area.
+    *
+    * @param parkingAreaId the ID of the parking area
+    */
+    int getAvailableSlots(String parkingAreaId);
 }
