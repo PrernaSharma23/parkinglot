@@ -188,4 +188,10 @@ public class ParkingAreaController {
         return CustomResponse.ok("Parking area with id " + parkingArea.getId() + " is updated");
     }
 
+       @GetMapping("/{parkingAreaId}/available-slots")
+        public ResponseEntity<Map<String, Integer>> getAvailableSlots(@PathVariable String parkingAreaId) {
+        int available = parkingAreaGetService.getAvailableSlots(parkingAreaId);
+        return ResponseEntity.ok(Map.of("availableSlots", available));
+    }
+
 }

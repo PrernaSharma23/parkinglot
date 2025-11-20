@@ -97,4 +97,15 @@ class ParkingAreaGetServiceImpl implements ParkingAreaGetService {
         }
     }
 
+    @Override
+    public int getAvailableSlots(final String parkingAreaId) {
+
+        ParkingAreaEntity parkingAreaEntity = parkingAreaRepository.findById(parkingAreaId)
+                .orElseThrow(() -> new ParkingAreaNotFoundException("Invalid parkingAreaId: " + parkingAreaId));
+
+        int active = parkingAreaRepository.countActiveParkings(parkingAreaId);
+
+        return parkingAreaEntity.getCapacity() - active;
+    }
+
 }
